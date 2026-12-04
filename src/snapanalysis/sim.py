@@ -125,8 +125,9 @@ def get_alignment_rotations(
         min. and max. particle IDs for selection if desired, otherwise uses all
         particles of the specified type.
     use_centers : None or str, optional
-        Uses COM positions and velocities stored in the specified text file. If None,
-        snapshots will be auto-centered before rotations are calculated
+        Uses COM positions and velocities stored in the specified text file that has
+        columns [times, x, y, z, vx, vy, vz] and shape (N_snaps, 7). If None, 
+        snapshots will be auto-centered
 
     Returns
     -------
@@ -186,11 +187,12 @@ def get_particle_orbit(
     ids : list
         List of IDs of desired particles
     use_centers : None or str, optional
-        Uses COM positions and velocities stored in the specified text file. If None,
+        Uses COM positions and velocities stored in the specified text file that has
+        columns [times, x, y, z, vx, vy, vz] and shape (N_snaps, 7). If None, 
         snapshots will be auto-centered
     use_rotations : None or str, optional
-        Uses rotation matrices stored in the specified numpy binary file. If None,
-        snapshots will be auto-aligned
+        Uses rotation matrices stored in the specified numpy binary file with array 
+        shape (N_snaps, 3, 3). If None, snapshots will be auto-aligned
     verbose : bool, optional
         print progress, by default False
 
